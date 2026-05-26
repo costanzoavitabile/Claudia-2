@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Per Claudia</title>
+
+<style>
+  *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+  }
+
+  body{
+    min-height:100vh;
+    overflow:hidden;
+    background: #f3e6b3;
+    position:relative;
+  }
+
+  /* fiori realistici stilizzati (overlay leggero) */
+  body::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+      radial-gradient(circle at 10% 20%, rgba(255,140,0,0.25), transparent 40%),
+      radial-gradient(circle at 80% 30%, rgba(180,120,200,0.25), transparent 45%),
+      radial-gradient(circle at 40% 80%, rgba(255,160,90,0.2), transparent 50%);
+    pointer-events:none;
+  }
+
+  .center{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, -50%);
+    text-align:center;
+    width:90%;
+  }
+
+  .text{
+    font-size:18px;
+    color:#2b2b2b;
+    line-height:1.4;
+  }
+
+  .buttons{
+    margin-top:25px;
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:nowrap;
+  }
+
+  .btn{
+    padding:12px 10px;
+    min-width:110px;
+    border:none;
+    border-radius:12px;
+    background:#fff;
+    box-shadow:0 4px 10px rgba(0,0,0,0.15);
+    font-size:14px;
+    cursor:pointer;
+    white-space:nowrap;
+  }
+
+  #noKiss{
+    position:relative;
+  }
+
+  .floating{
+    position:absolute;
+  }
+
+  .backBtn{
+    margin-top:20px;
+    padding:10px 14px;
+    border:none;
+    border-radius:10px;
+    background:#ffffff;
+    box-shadow:0 4px 10px rgba(0,0,0,0.15);
+  }
+
+</style>
+</head>
+
+<body>
+
+<div id="home" class="center">
+  <div class="text">
+    ciao Claudia, spero tu stia bene, mi mancavi un pochettino e volevo un bacetto.
+  </div>
+
+  <div class="buttons">
+    <button class="btn" onclick="kiss('guancia')">bacetto sulla guancia</button>
+    <button class="btn" onclick="kiss('fronte')">bacetto sulla fronte</button>
+    <button class="btn" id="noKiss" onclick="moveNoKiss()">nessun bacetto</button>
+  </div>
+</div>
+
+<div id="result" class="center" style="display:none;">
+  <div class="text" id="resultText"></div>
+  <button class="backBtn" onclick="goBack()">torna indietro</button>
+</div>
+
+<script>
+const noBtn = document.getElementById("noKiss");
+
+function kiss(type){
+  document.getElementById("home").style.display = "none";
+  const result = document.getElementById("result");
+  const text = document.getElementById("resultText");
+
+  if(type === "guancia"){
+    text.innerText = "Grazieee, il perfetto boost di energie per arrivare a fine giornata, torna indietro a darmi un bacetto sulla fronte, subito!";
+  } else {
+    text.innerText = "Esattamente quello di cui avevo bisogno, domani ti riempio di bacini. Ti voglio bene.";
+  }
+
+  result.style.display = "block";
+}
+
+function goBack(){
+  document.getElementById("result").style.display = "none";
+  document.getElementById("home").style.display = "block";
+}
+
+function moveNoKiss(){
+  const padding = 20;
+  const maxW = window.innerWidth - noBtn.offsetWidth - padding;
+  const maxH = window.innerHeight - noBtn.offsetHeight - padding;
+
+  let x, y;
+  let safe = false;
+
+  // evita zona centrale (bottoni principali)
+  const centerZone = {
+    x1: window.innerWidth/2 - 150,
+    x2: window.innerWidth/2 + 150,
+    y1: window.innerHeight/2 - 150,
+    y2: window.innerHeight/2 + 150
+  };
+
+  for(let i=0;i<50;i++){
+    x = Math.random() * maxW;
+    y = Math.random() * maxH;
+
+    const inCenter =
+      x > centerZone.x1 && x < centerZone.x2 &&
+      y > centerZone.y1 && y < centerZone.y2;
+
+    if(!inCenter){
+      safe = true;
+      break;
+    }
+  }
+
+  noBtn.classList.add("floating");
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+</script>
+
+</body>
+</html>
